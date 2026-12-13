@@ -317,8 +317,9 @@
 
   <!-- 3. Meta (Facebook) Pixel: paste the base code here.
           The booking widget then fires fbq('track', 'Lead') on every successful booking request. -->
-<!-- Meta Pixel Code: two pixels, 1625467935750709 and 1524575776241236. The loader and the PageView call
-     appear once. A second PageView call would go to both pixels and count the first one's page views twice. -->
+<!-- Meta Pixel Code: pixel 1524575776241236 only. The TimeSelected event at the end of <body> uses the same ID.
+     autoConfig is off on purpose: left on, Meta records the text of every button a visitor clicks, which on this
+     page includes the suitability answers (eyesight, age band, eye condition). To restore it, delete that line. -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -328,13 +329,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1625467935750709');
+fbq('set', 'autoConfig', false, '1524575776241236');
 fbq('init', '1524575776241236');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1625467935750709&ev=PageView&noscript=1"
-/><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1524575776241236&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
@@ -1245,6 +1244,22 @@ src="https://www.facebook.com/tr?id=1524575776241236&ev=PageView&noscript=1"
     <a class="btn btn-primary" href="#book" data-book>Book my free assessment</a>
     <a class="call" href="tel:0752208990" aria-label="Call EyeHub"><svg><use href="#i-phone"/></svg></a>
   </div>
+
+  <!-- Meta custom event "TimeSelected": fires once per page view, the first time someone clicks an available time
+       in the booking calendar (held times are ignored). One pixel only, no parameters. -->
+  <script>
+  (function () {
+    var PIXEL_ID = '1524575776241236';
+    var fired = false;
+    document.addEventListener('click', function (e) {
+      var slot = e.target.closest && e.target.closest('button.slot');
+      if (!slot || slot.classList.contains('held') || fired) return;
+      if (typeof fbq !== 'function') return;
+      fired = true;
+      fbq('trackSingleCustom', PIXEL_ID, 'TimeSelected');
+    }, true);
+  })();
+  </script>
 
 </body>
 </html>
