@@ -573,6 +573,8 @@
         go(4);
         root.classList.remove('pulse');
         track('Lead', { content_name: 'Free online assessment', value: 0, currency: 'AUD' });
+        // tell the tracking block at the end of index.html that a booking was confirmed; it decides what to send
+        try { document.dispatchEvent(new CustomEvent('eyehub:booking-confirmed')); } catch (e) {}
       } catch (err) {
         console.error('[EyeHub booking] send failed', err);
         try { localStorage.removeItem('eyehub_booking'); } catch (e2) {}

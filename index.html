@@ -32,10 +32,10 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="assets/img/hero-texture.webp" media="(min-width: 981px)">
   <link rel="preload" as="image" href="assets/img/hero-texture-mobile.webp" media="(max-width: 980px)">
-  <link rel="stylesheet" href="assets/css/styles.css?v=40">
+  <link rel="stylesheet" href="assets/css/styles.css?v=41">
   <!-- Your settings (EmailJS keys, phone number, availability) live in assets/js/config.js -->
-  <script src="assets/js/config.js?v=40" defer></script>
-  <script src="assets/js/app.js?v=40" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="assets/js/config.js?v=41" defer></script>
+  <script src="assets/js/app.js?v=41" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1245,19 +1245,27 @@ src="https://www.facebook.com/tr?id=1524575776241236&ev=PageView&noscript=1"
     <a class="call" href="tel:0752208990" aria-label="Call EyeHub"><svg><use href="#i-phone"/></svg></a>
   </div>
 
-  <!-- Meta custom event "TimeSelected": fires once per page view, the first time someone clicks an available time
-       in the booking calendar (held times are ignored). One pixel only, no parameters. -->
+  <!-- Meta custom events, sent to one pixel only, with the event name and nothing else (no parameters).
+       TimeSelected: once per page view, the first time someone clicks an available time in the booking calendar
+       (held times are ignored).
+       LeadConfirmed: once per page view, when a booking is confirmed and the confirmation screen shows. It does not
+       fire for the over-60 screen, where no booking is sent. -->
   <script>
   (function () {
     var PIXEL_ID = '1524575776241236';
-    var fired = false;
+    var timeFired = false, leadFired = false;
     document.addEventListener('click', function (e) {
       var slot = e.target.closest && e.target.closest('button.slot');
-      if (!slot || slot.classList.contains('held') || fired) return;
+      if (!slot || slot.classList.contains('held') || timeFired) return;
       if (typeof fbq !== 'function') return;
-      fired = true;
+      timeFired = true;
       fbq('trackSingleCustom', PIXEL_ID, 'TimeSelected');
     }, true);
+    document.addEventListener('eyehub:booking-confirmed', function () {
+      if (leadFired || typeof fbq !== 'function') return;
+      leadFired = true;
+      fbq('trackSingleCustom', PIXEL_ID, 'LeadConfirmed');
+    });
   })();
   </script>
 
