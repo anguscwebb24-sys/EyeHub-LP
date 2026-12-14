@@ -1248,8 +1248,9 @@ src="https://www.facebook.com/tr?id=1524575776241236&ev=PageView&noscript=1"
   <!-- Meta custom events, sent to one pixel only, with the event name and nothing else (no parameters).
        TimeSelected: once per page view, the first time someone clicks an available time in the booking calendar
        (held times are ignored).
-       LeadConfirmed: once per page view, when a booking is confirmed and the confirmation screen shows. It does not
-       fire for the over-60 screen, where no booking is sent. -->
+       SafeLeadSubmit: once per page view, when a booking is confirmed and the confirmation screen shows. It does not
+       fire for the over-60 screen, where no booking is sent. No name, email or other visitor detail is attached:
+       the booking form tells people their details are not shared with advertisers. -->
   <script>
   (function () {
     var PIXEL_ID = '1524575776241236';
@@ -1264,7 +1265,7 @@ src="https://www.facebook.com/tr?id=1524575776241236&ev=PageView&noscript=1"
     document.addEventListener('eyehub:booking-confirmed', function () {
       if (leadFired || typeof fbq !== 'function') return;
       leadFired = true;
-      fbq('trackSingleCustom', PIXEL_ID, 'LeadConfirmed');
+      fbq('trackSingleCustom', PIXEL_ID, 'SafeLeadSubmit');
     });
   })();
   </script>
