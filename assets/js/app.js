@@ -193,7 +193,7 @@
           <div class="booking-actions">
             <button type="button" class="btn btn-primary btn-block btn-lg" data-details-next><span class="lbl">Continue</span>${I.arrow}</button>
           </div>
-          <p class="privacy">${I.lock} Everything you tell us is confidential. We collect your name, mobile, email, date of birth and answers only to arrange your assessment, and handle them under the Privacy Act 1988 and EyeHub's <a href="https://eyehub.net.au/terms-conditions/" data-privacy>Privacy Notice</a>. No marketing list.</p>
+          <p class="privacy">${I.lock} We collect your name, mobile, email, date of birth and answers to arrange your assessment, and handle them under the Privacy Act 1988 and EyeHub's <a href="https://eyehub.net.au/terms-conditions/" data-privacy>Privacy Notice</a>. When you confirm, a scrambled copy of your name and email is shared with Meta to measure our advertising. No marketing list.</p>
         </form>
       </div>
 
@@ -574,7 +574,7 @@
         root.classList.remove('pulse');
         track('Lead', { content_name: 'Free online assessment', value: 0, currency: 'AUD' });
         // tell the tracking block at the end of index.html that a booking was confirmed; it decides what to send
-        try { document.dispatchEvent(new CustomEvent('eyehub:booking-confirmed')); } catch (e) {}
+        try { document.dispatchEvent(new CustomEvent('eyehub:booking-confirmed', { detail: { first_name: params.first_name, last_name: params.last_name, email: params.email } })); } catch (e) {}
       } catch (err) {
         console.error('[EyeHub booking] send failed', err);
         try { localStorage.removeItem('eyehub_booking'); } catch (e2) {}
