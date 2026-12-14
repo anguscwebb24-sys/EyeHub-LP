@@ -193,7 +193,7 @@
           <div class="booking-actions">
             <button type="button" class="btn btn-primary btn-block btn-lg" data-details-next><span class="lbl">Continue</span>${I.arrow}</button>
           </div>
-          <p class="privacy">${I.lock} We collect your name, mobile, email, date of birth and answers to arrange your assessment, and handle them under the Privacy Act 1988 and EyeHub's <a href="https://eyehub.net.au/terms-conditions/" data-privacy>Privacy Notice</a>. When you confirm, a scrambled copy of your name and email is shared with Meta to measure our advertising. No marketing list.</p>
+          <p class="privacy">${I.lock} By booking you agree to our <a href="https://eyehub.net.au/terms-conditions/" data-privacy>Privacy Notice</a>, which explains how your details are used.</p>
         </form>
       </div>
 
