@@ -147,7 +147,7 @@
       <div class="steps" aria-hidden="true">
         <div class="step-ind active" data-step="1"><span class="n">1</span> Pick a time</div>
         <div class="step-ind" data-step="2"><span class="n">2</span> Your details</div>
-        <div class="step-ind" data-step="3"><span class="n">3</span> Confirm</div>
+        <div class="step-ind" data-step="3"><span class="n">3</span> Booked</div>
       </div>
 
       <div class="pane active" data-pane="1">
@@ -190,26 +190,45 @@
             </div>
           </div>
           <input class="honey" type="text" name="bk_hp_x7" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-msg" data-msg role="alert"></div>
           <div class="booking-actions">
-            <button type="button" class="btn btn-primary btn-block btn-lg" data-details-next><span class="lbl">Continue</span>${I.arrow}</button>
+            <button type="submit" class="btn btn-primary btn-block btn-lg"><span class="lbl">Confirm my appointment</span><span class="spin"></span>${I.arrow}</button>
           </div>
+          <p class="walk-fine">Free, no obligation. If your time is not available, our team will call to arrange another.</p>
           <p class="privacy">${I.lock} By booking you agree to our <a href="https://eyehub.net.au/terms-conditions/" data-privacy>Privacy Notice</a>, which explains how your details are used.</p>
         </form>
       </div>
 
       <div class="pane" data-pane="3">
-        <div class="chosen">
-          <span class="ic">${I.calendar}</span>
-          <span class="txt"><b data-chosen-main></b><span data-chosen-sub></span></span>
-          <button type="button" class="change" data-back>Change</button>
+        <div class="success" aria-live="polite">
+          <div class="check-ring"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h4 tabindex="-1">Confirmed, <span data-s-name></span>. We look forward to meeting you on <span data-s-when></span>.</h4>
+          <p>We will send the video call link by SMS and email before your appointment. If anything changes, our team will call you from <a class="s-tel" href="tel:1800393482"><b>1800 EYEHUB</b></a>, so save the number.</p>
+          <div class="summary">
+            <div><span>Your appointment</span><b data-s-when></b></div>
+            <div><span>Where</span><b>Video call, from home</b></div>
+            <div><span>Cost</span><b>Free, no obligation</b></div>
+          </div>
+          <div class="booking-actions">
+            <button type="button" class="btn btn-ghost btn-block" data-ics>${I.download}<span class="lbl">Add to my calendar</span></button>
+          </div>
         </div>
-        <div class="walk">
-          <div class="wprog" aria-hidden="true"><span class="on" data-wdot></span><span data-wdot></span><span data-wdot></span><span data-wdot></span></div>
+        <div class="walk" data-walk>
+          <div class="walk-head">
+            <p class="jm-title">Before your call</p>
+            <span class="wcount" data-wcount>1 of 4</span>
+          </div>
+          <div class="wtabs" role="group" aria-label="What to know before your call">
+            <button type="button" class="wtab" data-wtab><svg><use href="#i-phone"/></svg><span>How it works</span></button>
+            <button type="button" class="wtab" data-wtab><svg><use href="#i-sun"/></svg><span>Your why</span></button>
+            <button type="button" class="wtab" data-wtab><svg><use href="#i-eye"/></svg><span>Procedures</span></button>
+            <button type="button" class="wtab" data-wtab><svg><use href="#i-sparkle"/></svg><span>The aim</span></button>
+          </div>
           <div class="wslides">
             <section class="wslide active" data-slide="0">
-              <h3 class="walk-title" tabindex="-1">Before you confirm, here is how it works</h3>
+              <h3 class="walk-title" tabindex="-1">What happens from here</h3>
               <ol class="jsteps walk-steps">
-                <li class="jstep" style="--j:0"><span class="jic"><svg><use href="#i-phone"/></svg></span><div><b>Your free online assessment</b><p>A 15-minute video call with one of our laser vision coordinators, who asks about your eyes and what you want from them, and tells you honestly whether you are likely to be suitable.</p></div></li>
+                <li class="jstep" style="--j:0"><span class="jic"><svg><use href="#i-phone"/></svg></span><div><b>Your free online assessment</b><span class="wbooked">Booked: <span data-s-when></span></span><p>A 15-minute video call with one of our laser vision coordinators, who asks about your eyes and what you want from them, and tells you honestly whether you are likely to be suitable.</p></div></li>
                 <li class="jstep" style="--j:1"><span class="jic"><svg><use href="#p-smile"/></svg></span><div><b>Your in-person assessment at Buderim</b><p>A $100 deposit, which comes off your laser surgery fee, books it. Our qualified laser vision optometrist runs extensive diagnostic eye tests to match the procedure to you, and you get to experience what your vision could look like afterwards.</p></div></li>
                 <li class="jstep" style="--j:2"><span class="jic"><svg><use href="#i-user"/></svg></span><div><b>Your pre-surgery consultation with Dr Moorthy</b><p>Once your $2,000 surgery deposit is paid, you meet Dr Sonia Moorthy, who talks you through the procedure and answers every question before your surgery date.</p></div></li>
               </ol>
@@ -254,38 +273,17 @@
                 <input type="range" min="2" max="98" value="50" step="0.1" aria-label="Drag to compare blurry and clear vision">
               </div>
               <p class="walk-hook soft">Fifteen minutes with a laser vision coordinator, to see whether it is worth coming in for the tests.</p>
-              <div class="form-msg" data-msg role="alert"></div>
-              <div class="booking-actions">
-                <button type="submit" form="${uid}-form" class="btn btn-primary btn-block btn-lg"><span class="lbl">Confirm my appointment</span><span class="spin"></span>${I.arrow}</button>
-              </div>
-              <p class="walk-fine">Free, no obligation. If your time is not available, our team will call to arrange another.</p>
+              <p class="wend"><span class="tk"><svg><use href="#i-check"/></svg></span><span><b>That is everything for now.</b> If you think of a question, bring it to your video call.</span></p>
             </section>
           </div>
           <div class="wnav">
             <button type="button" class="wback" data-wprev hidden>Back</button>
-            <button type="button" class="btn btn-primary btn-block" data-wnext><span class="lbl">Next: why you are doing this</span>${I.arrow}</button>
+            <button type="button" class="btn btn-primary btn-block" data-wnext><span class="lbl"></span>${I.arrow}</button>
           </div>
-          <button type="button" class="walk-edit" data-back-details>Edit my details</button>
         </div>
       </div>
 
       <div class="pane" data-pane="4" aria-live="polite">
-        <div class="success">
-          <div class="check-ring"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h4 tabindex="-1">Confirmed, <span data-s-name></span>. We look forward to meeting you on <span data-s-when></span>.</h4>
-          <p>We will send the video call link by SMS and email before your appointment. If anything changes, our team will call you from <a class="s-tel" href="tel:1800393482"><b>1800 EYEHUB</b></a>, so save the number.</p>
-          <div class="summary">
-            <div><span>Your appointment</span><b data-s-when></b></div>
-            <div><span>Where</span><b>Video call, from home</b></div>
-            <div><span>Cost</span><b>Free, no obligation</b></div>
-          </div>
-          <div class="booking-actions">
-            <button type="button" class="btn btn-ghost btn-block" data-ics>${I.download}<span class="lbl">Add to my calendar</span></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="pane" data-pane="5" aria-live="polite">
         <div class="success over60">
           <div class="check-ring info"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></div>
           <h4 tabindex="-1">Sorry, your age means you cannot safely have laser vision correction.</h4>
@@ -315,10 +313,10 @@
       panes.forEach(p => p.classList.toggle('active', +p.dataset.pane === step));
       inds.forEach(s => {
         const n = +s.dataset.step;
-        s.classList.toggle('active', n === step);
-        s.classList.toggle('done', n < step);
+        s.classList.toggle('active', n === step && step < 3);
+        s.classList.toggle('done', n < step || step === 3);
       });
-      root.classList.toggle('done', step >= 4);
+      root.classList.toggle('done', step === 3);
       if (step > 1) {
         const d = days.find(x => x.key === state.day);
         $$('[data-chosen-main]', root).forEach(el => { el.textContent = `${d.dowLong} ${d.day} ${d.monLong}, ${labelTime(state.time, state.period)}`; });
@@ -330,7 +328,7 @@
       if (top < headerH || top > innerHeight * 0.5) window.scrollTo({ top: scrollY + top - headerH, behavior: REDUCED ? 'auto' : 'smooth' });
       // move focus deliberately so keyboard and screen reader users are never stranded on a hidden pane.
       // On a touch screen the first input is not focused automatically: the keyboard would cover the chosen time.
-      const target = step === 1 ? $('.day.selected', root) : step === 2 ? (TOUCH ? null : $('input[name=first_name]', root)) : step === 3 ? $('.walk-title', root) : $('.success h4', root);
+      const target = step === 1 ? $('.day.selected', root) : step === 2 ? (TOUCH ? null : $('input[name=first_name]', root)) : $('.success h4', root);
       if (target) setTimeout(() => target.focus({ preventScroll: true }), REDUCED ? 0 : 350);
     }
 
@@ -377,33 +375,34 @@
     });
     nextBtn.addEventListener('click', () => { go(2); if (isConfigured()) loadEmailJs().catch(() => {}); });
     backBtns.forEach(b => b.addEventListener('click', () => { if (!sending) go(1); }));
-    $('[data-back-details]', root).addEventListener('click', () => { if (!sending) go(2); });
-    // details -> confirm: validate, run the over-60 gate, then show the walkthrough
-    $('[data-details-next]', root).addEventListener('click', () => {
-      const inputs = $$('.input', form);
-      const allOk = inputs.map(i => validate(i, true)).every(Boolean);
-      if (!allOk) { inputs.find(i => i.classList.contains('invalid')).focus(); return; }
-      if (ageYears(form.dob.value) > 60) { showOver60(); return; }
-      fillWalk(); go(3);
-    });
-    // the "why you are doing this" lines: what they ticked further up the page, or three generic ones
-    // ---- confirm step: four screens the visitor taps through before the Confirm button ----
-    const slides = $$('.wslide', root), wdots = $$('[data-wdot]', root), wnext = $('[data-wnext]', root), wprev = $('[data-wprev]', root);
-    const WLABELS = ['Next: why you are doing this', 'Next: the five procedures', 'Next: confirm your call'];
+    // ---- after booking: four screens under the confirmation, opened with the tabs or the Next button.
+    // They come after the send on purpose, so nothing stands between the details and the booking.
+    const slides = $$('.wslide', root), wnext = $('[data-wnext]', root), wprev = $('[data-wprev]', root);
+    const walk = $('[data-walk]', root), wtabs = $$('[data-wtab]', root), wcount = $('[data-wcount]', root);
+    const WLABELS = ['Next: why people do this', 'Next: the five procedures', 'Next: what they are designed to do'];
     let wcur = 0;
-    function wgo(i) {
+    function showSlide(i) {
       wcur = i;
       slides.forEach((s, k) => s.classList.toggle('active', k === i));
-      wdots.forEach((d, k) => d.classList.toggle('on', k <= i));
+      wtabs.forEach((t, k) => {
+        t.classList.toggle('on', k === i);
+        t.classList.toggle('seen', k < i);
+        if (k === i) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current');
+      });
+      wcount.textContent = `${i + 1} of ${slides.length}`;
       wprev.hidden = i === 0;
       wnext.hidden = i === slides.length - 1;
       if (i < WLABELS.length) $('.lbl', wnext).textContent = WLABELS[i];
+    }
+    function wgo(i) {
+      showSlide(i);
       const headerH = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64) + 12;
-      const top = root.getBoundingClientRect().top;
+      const top = walk.getBoundingClientRect().top;
       if (top < headerH || top > innerHeight * 0.5) window.scrollTo({ top: scrollY + top - headerH, behavior: REDUCED ? 'auto' : 'smooth' });
       const t = $('.walk-title', slides[i]);
       if (t) setTimeout(() => t.focus({ preventScroll: true }), REDUCED ? 0 : 300);
     }
+    wtabs.forEach((t, k) => t.addEventListener('click', () => wgo(k)));
     wnext.addEventListener('click', () => wgo(Math.min(slides.length - 1, wcur + 1)));
     wprev.addEventListener('click', () => wgo(Math.max(0, wcur - 1)));
     const PROCS = [
@@ -447,7 +446,7 @@
         if (b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
       }));
       showProc($('.wproc', root));
-      wgo(0);
+      showSlide(0);
     }
     $('[data-about]', root).addEventListener('click', e => {
       const c = e.target.closest('.choice');
@@ -485,12 +484,12 @@
       return a;
     };
     function showOver60() {
-      panes.forEach(p => p.classList.toggle('active', +p.dataset.pane === 5));
+      panes.forEach(p => p.classList.toggle('active', +p.dataset.pane === 4));
       root.classList.add('done');
       const headerH = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64) + 12;
       const top = root.getBoundingClientRect().top;
       if (top < headerH || top > innerHeight * 0.5) window.scrollTo({ top: scrollY + top - headerH, behavior: REDUCED ? 'auto' : 'smooth' });
-      const t = $('[data-pane="5"] h4', root);
+      const t = $('[data-pane="4"] h4', root);
       if (t) setTimeout(() => t.focus({ preventScroll: true }), REDUCED ? 0 : 350);
     }
     $('[data-over60-back]', root).addEventListener('click', () => go(2));
@@ -554,7 +553,7 @@
         submitted_at: new Date().toLocaleString('en-AU', { timeZone: 'Australia/Brisbane' }),
       };
 
-      const btn = $('button[type=submit]', root);
+      const btn = $('button[type=submit]', form);
       sending = true; btn.disabled = true; backBtns.forEach(b => { b.disabled = true; }); btn.classList.add('loading');
       try {
         await sendLead(params);
@@ -570,11 +569,13 @@
         } else {
           icsBtn.onclick = () => downloadIcs(d, state);
         }
-        go(4);
+        go(3);
         root.classList.remove('pulse');
         track('Lead', { content_name: 'Free online assessment', value: 0, currency: 'AUD' });
         // tell the tracking block at the end of index.html that a booking was confirmed; it decides what to send
         try { document.dispatchEvent(new CustomEvent('eyehub:booking-confirmed', { detail: { first_name: params.first_name, last_name: params.last_name, email: params.email } })); } catch (e) {}
+        // extra reading only: if it ever fails, the booking and its confirmation still stand
+        try { fillWalk(); } catch (e) { walk.hidden = true; }
       } catch (err) {
         console.error('[EyeHub booking] send failed', err);
         try { localStorage.removeItem('eyehub_booking'); } catch (e2) {}
